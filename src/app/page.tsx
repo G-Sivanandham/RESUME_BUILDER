@@ -1,65 +1,93 @@
-import Image from "next/image";
+import React from 'react';
+import Link from 'next/link';
 
-export default function Home() {
+const TEMPLATES_LIST = [
+  {
+    id: 'ats',
+    name: 'Classic ATS Minimalist',
+    desc: 'Single-column layout with bold section dividers. Optimized to clear automated tracking filters effortlessly.',
+  },
+  {
+    id: 'executive',
+    name: 'Executive Split-Column',
+    desc: 'An elegant asymmetrical grid with a dedicated left-hand column for profile details and skills.',
+  },
+  {
+    id: 'modern',
+    name: 'Creative Modern Block',
+    desc: 'Features a high-contrast dark banner for your name and title block, with rounded accent containers.',
+  },
+  {
+    id: 'academic',
+    name: 'Academic Ledger (Serif)',
+    desc: 'A formal layout utilizing elegant Serif typography with dual horizontal rules, perfect for dense records.',
+  },
+  {
+    id: 'tech',
+    name: 'Tech High-Density',
+    desc: 'An ultra-compact developer layout using terminal-inspired dividers (//) to fit maximum project metrics.',
+  },
+];
+
+export default function LandingPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased">
+      
+      {/* Hero Header Section */}
+      <header className="max-w-6xl mx-auto px-6 pt-16 pb-12 text-center space-y-4">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-600 text-xs font-bold uppercase tracking-wider">
+          🚀 Instant Resume Builder
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        <h1 className="text-4xl md:text-5xl font-black tracking-tight text-slate-950 max-w-2xl mx-auto leading-tight">
+          Build a Standout Resume in <span className="text-indigo-600">Real Time</span>
+        </h1>
+        <p className="text-sm md:text-base text-slate-500 max-w-xl mx-auto leading-relaxed">
+          Free, open-source, and highly interactive. Your personal data stays safely on your device with our instant client-side rendering engines.
+        </p>
+        <div className="pt-4">
+          <Link 
+            href="/resume?template=ats"
+            className="inline-flex items-center justify-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs px-6 py-3 rounded-xl transition-all shadow-md shadow-indigo-600/10 cursor-pointer transform active:scale-95"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            Open Live Workspace Canvas
+          </Link>
         </div>
-      </main>
+      </header>
+
+      {/* TEMPLATE SELECTION GRID */}
+      <section className="max-w-6xl mx-auto px-6 py-12 border-t border-slate-200/60">
+        <div className="text-xs font-bold font-mono tracking-widest text-indigo-600 uppercase mb-6">
+          // Select a Baseline Template Layout
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {TEMPLATES_LIST.map((tpl) => (
+            <div 
+              key={tpl.id} 
+              className="bg-white border border-slate-200/60 p-6 rounded-2xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between group hover:border-slate-300"
+            >
+              <div className="space-y-2">
+                <h3 className="text-base font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                  {tpl.name}
+                </h3>
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  {tpl.desc}
+                </p>
+              </div>
+              
+              <div className="pt-6 border-t border-slate-50 mt-4">
+                <Link 
+                  href={`/resume?template=${tpl.id}`}
+                  className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 hover:text-indigo-700 transition-colors"
+                >
+                  Use layout blueprint <span className="transform group-hover:translate-x-1 transition-transform">→</span>
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
     </div>
   );
 }
